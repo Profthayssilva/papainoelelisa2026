@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Uma mensagem para o Papai Noel</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            font-family: Georgia, serif;
+        }
+
+        /* CAPA RESPONSIVA */
+
+        #capa {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            overflow-y: auto;
+            overflow-x: hidden;
+            text-align: center;
+            color: #fff9e9;
+
+            padding: 28px 22px;
+
+            background: radial-gradient(
+                ellipse at top,
+                #286b46,
+                #0a3523 55%,
+                #031d13
+            );
+        }
+
+        #capa[hidden] {
+            display: none;
+        }
+
+        /* MOLDURA DOURADA */
+
+        #capa::before {
+            content: "";
+            position: fixed;
+            inset: 10px;
+            border: 1px solid #e9c45f;
+            border-radius: 14px;
+            box-shadow: 0 0 18px #e9c45f44;
+            pointer-events: none;
+        }
+
+        /* CONTEÚDO CENTRALIZADO */
+
+        .conteudo {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        /* DOURADO METÁLICO */
+
+        .dourado {
+            color: #ffdf83;
+
+            background: linear-gradient(
+                170deg,
+                #fffbd2,
+                #ffdf75 30%,
+                #d6a43a 50%,
+                #ffeaa2 75%,
+                #fff9ce
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            filter: drop-shadow(
+                0 2px 5px #dba52c55
+            );
+        }
+
+        .estrelas {
+            font-size: 22px;
+            letter-spacing: 10px;
+            margin: 10px 0;
+        }
+
+        .arvore {
+            font-size: clamp(40px, 9vh, 85px);
+            margin: 10px 0;
+            filter: drop-shadow(0 0 20px #ffdd7790);
+        }
+
+        h1 {
+            font-size: clamp(26px, 6vw, 46px);
+            line-height: 1.2;
+            font-weight: normal;
+        }
+
+        .frase {
+            font-size: clamp(16px, 4vw, 21px);
+            line-height: 1.5;
+            margin-top: 16px;
+        }
+
+        /* BOTÃO DOURADO ANIMADO */
+
+        #assistir {
+            position: relative;
+            overflow: hidden;
+
+            background: linear-gradient(
+                135deg,
+                #b78220,
+                #fff0a0,
+                #e9b73c,
+                #fff1b3
+            );
+
+            border: 1px solid #fff2ad;
+            border-radius: 50px;
+            color: #153622;
+
+            font-size: clamp(15px, 3vw, 18px);
+            font-weight: bold;
+
+            padding: 17px 28px;
+            max-width: 100%;
+            margin: 28px 0;
+            cursor: pointer;
+
+            animation: pulsar 2.5s infinite ease-in-out;
+        }
+
+        #assistir::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 40%;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #ffffffdd,
+                transparent
+            );
+
+            transform: skewX(-25deg);
+            animation: brilho 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulsar {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 12px #f5c74c66;
+            }
+
+            50% {
+                transform: scale(1.035);
+                box-shadow: 0 0 32px #ffdc68cc;
+            }
+        }
+
+        @keyframes brilho {
+            0% {
+                left: -60%;
+            }
+
+            65%, 100% {
+                left: 130%;
+            }
+        }
+
+        /* BRILHOS NO FUNDO */
+
+        #particulas {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particula {
+            position: absolute;
+            color: #ffdf80;
+            text-shadow: 0 0 12px #ffe8a0;
+            animation: cintilar 3s infinite alternate;
+        }
+
+        @keyframes cintilar {
+            0% {
+                opacity: 0.15;
+                transform: scale(0.7);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+        }
+
+        /* INFORMAÇÕES DA ESCOLA */
+
+        footer {
+            font-size: clamp(13px, 3vw, 17px);
+            line-height: 1.6;
+        }
+
+        .professoras {
+            font-size: clamp(16px, 4vw, 21px);
+            margin: 5px 0 18px;
+        }
+
+        .turma {
+            margin-top: 8px;
+        }
+
+        /* VÍDEO SEM CORTES */
+
+        #video {
+            position: fixed;
+            inset: 0;
+            display: block;
+
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+
+            object-fit: contain;
+            object-position: center;
+
+            background: #000;
+        }
+
+        /* TELAS COM POUCA ALTURA */
+
+        @media (max-height: 650px) {
+
+            #capa {
+                padding: 22px;
+            }
+
+            .arvore {
+                font-size: 42px;
+                margin: 5px 0;
+            }
+
+            .estrelas {
+                margin: 5px 0;
+                font-size: 16px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .frase {
+                margin-top: 10px;
+                font-size: 16px;
+            }
+
+            #assistir {
+                margin: 18px 0;
+                padding: 13px 22px;
+            }
+
+            .professoras {
+                margin-bottom: 12px;
+            }
+        }
+
+        /* ACESSIBILIDADE */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *, *::after {
+                animation: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <video id="video"
+           controls
+           playsinline
+           preload="metadata">
+
+        <source src="Elisa.mp4" type="video/mp4">
+
+        Seu navegador não suporta este vídeo.
+
+    </video>
+
+    <div id="capa">
+
+        <div id="particulas"></div>
+
+        <div class="conteudo">
+
+            <div class="estrelas dourado">
+                ✧ ✦ ✧
+            </div>
+
+            <div class="arvore">🎄</div>
+
+            <h1 class="dourado">
+                Uma mensagem<br>
+                para o Papai Noel
+            </h1>
+
+            <p class="frase">
+                Pequenos pedidos,<br>
+                grandes sonhos!
+            </p>
+
+            <button id="assistir" onclick="iniciarVideo()">
+                ▶ Assistir à surpresa
+            </button>
+
+            <footer>
+
+                <div class="dourado">
+                    Com muito carinho,
+                </div>
+
+                <div class="professoras">
+                    Tia Thays e Tia Synthia
+                </div>
+
+                <div class="dourado">
+                    Complexo Municipal de<br>
+                    Educação Infantil<br>
+                    Pirenópolis
+                </div>
+
+                <div class="turma">
+                    Jardim I F — 2026
+                </div>
+
+            </footer>
+
+            <div class="estrelas dourado">
+                ✧ ✦ ✧
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const video = document.getElementById("video");
+        const capa = document.getElementById("capa");
+        const particulas = document.getElementById("particulas");
+
+        // Criar brilhos dourados
+
+        for (let i = 0; i < 45; i++) {
+
+            const estrela = document.createElement("span");
+
+            estrela.className = "particula";
+
+            estrela.textContent = i % 3 === 0 ? "✦" : "·";
+
+            estrela.style.left = Math.random() * 100 + "%";
+
+            estrela.style.top = Math.random() * 100 + "%";
+
+            estrela.style.fontSize =
+                (5 + Math.random() * 15) + "px";
+
+            estrela.style.animationDelay =
+                Math.random() * 4 + "s";
+
+            estrela.style.animationDuration =
+                (2 + Math.random() * 3) + "s";
+
+            particulas.appendChild(estrela);
+        }
+
+        // Reproduzir vídeo
+
+        async function iniciarVideo() {
+
+            try {
+
+                await video.play();
+
+                capa.hidden = true;
+
+            } catch (erro) {
+
+                alert(
+                    "Não foi possível iniciar o vídeo. Tente novamente."
+                );
+
+            }
+        }
+
+        // Retornar à capa ao terminar
+
+        video.addEventListener("ended", function() {
+
+            if (document.fullscreenElement &&
+                document.exitFullscreen) {
+
+                document.exitFullscreen().catch(() => {});
+            }
+
+            if (video.webkitDisplayingFullscreen &&
+                video.webkitExitFullscreen) {
+
+                video.webkitExitFullscreen();
+            }
+
+            capa.hidden = false;
+            video.currentTime = 0;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
